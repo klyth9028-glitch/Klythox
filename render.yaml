@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: clipbox
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "1"

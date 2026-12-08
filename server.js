@@ -18,7 +18,8 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const VIDEO_DIR = path.join(DATA_DIR, 'videos');
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = __dirname;
+const STATIC_FILES = new Set(['index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']);
 const DB_FILE = path.join(DATA_DIR, 'db.json');
 const MAX_UPLOAD = Number(process.env.MAX_UPLOAD_MB || 100) * 1024 * 1024;
 const TRUST_PROXY = process.env.TRUST_PROXY === '1';
@@ -363,7 +364,10 @@ function serveStatic(req, res, pathname) {
   let rel = pathname === '/' ? '/index.html' : pathname;
   let file;
   try { file = path.normalize(path.join(PUBLIC_DIR, decodeURIComponent(rel))); } catch { res.writeHead(400); return res.end(); }
-  if (!file.startsWith(PUBLIC_DIR + path.sep)) { res.writeHead(403); return res.end(); }
+  if (path.dirname(file) !== PUBLIC_DIR || !STATIC_FILES.has(path.basename(file))) {
+    if (path.extname(rel)) { res.writeHead(404); return res.end('Not found'); }
+    file = path.join(PUBLIC_DIR, 'index.html');
+  }
   fs.readFile(file, (err, buf) => {
     if (err) {
       // SPA: неизвестные пути без расширения → index.html

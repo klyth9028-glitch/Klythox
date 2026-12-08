@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClipBox">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>ClipBox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c5cff'/%3E%3Cpath d='M12 9v14l11-7z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+  <nav id="nav">
+    <button data-nav="home" aria-label="Лента"><span class="ico" data-i="home"></span><small>Лента</small></button>
+    <button data-nav="search" aria-label="Поиск"><span class="ico" data-i="search"></span><small>Поиск</small></button>
+    <button data-nav="upload" class="plus" aria-label="Загрузить"><span class="plus-box"><span class="ico" data-i="add"></span></span></button>
+    <button data-nav="me" aria-label="Профиль"><span class="ico" data-i="person"></span><small>Профиль</small></button>
+  </nav>
+  <div id="layer"></div>
+  <div id="toast" role="status"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
